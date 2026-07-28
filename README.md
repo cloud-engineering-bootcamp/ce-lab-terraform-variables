@@ -1,53 +1,40 @@
-# Lab M4.02 - Variables & Parameterization
 
-**Course:** Cloud Engineering Bootcamp - Week 4  
-**Module:** Infrastructure as Code with Terraform  
-**Lab Type:** Individual  
-**Estimated Time:** 45-60 minutes
+# Lab M4.02 - Terraform Variables & Parameterization
 
----
+## Overview
 
-## 📋 Overview
+Multi-environment S3 bucket deployment using Terraform variables.
 
-Make your Terraform configurations flexible and reusable using input variables, outputs, and environment-specific configurations.
+## Environments
 
-## 🎯 Learning Objectives
+- **Dev:** myapp-dev-bucket (no versioning)
+- **Prod:** myapp-prod-bucket (versioning enabled)
 
-- Define and use input variables
-- Implement variable validation
-- Create multi-environment setups
-- Use .tfvars files
-- Export meaningful outputs
+## Usage
 
-## 📁 Repository Structure
+### Deploy Dev
 
-```
-ce-lab-terraform-variables/
-├── README.md
-├── main.tf
-├── variables.tf
-├── outputs.tf
-├── dev.tfvars
-├── prod.tfvars
-└── screenshots/
-```
+\`\`\`bash
+terraform apply -var-file="dev.tfvars"
+\`\`\`
 
-## 🚀 Key Tasks
+### Deploy Prod
 
-1. Convert hardcoded values to variables
-2. Add variable validation rules
-3. Create environment-specific .tfvars files
-4. Deploy to multiple environments
-5. Document variable usage
+\`\`\`bash
+terraform workspace select prod
+terraform apply -var-file="prod.tfvars"
+\`\`\`
 
-## ✅ Grading Criteria (100 points)
+## Variables
 
-- Variables defined: 25pts
-- Validation rules: 15pts
-- .tfvars files: 20pts
-- Multi-environment deployment: 25pts
-- Documentation: 15pts
+- `environment`: dev/staging/prod
+- `bucket_prefix`: Bucket name prefix
+- `enable_versioning`: Enable S3 versioning
+- `aws_region`: AWS region
+- `tags`: Resource tags
 
----
+## Outputs
 
-**Cloud Engineering Bootcamp** | Week 4 - Infrastructure as Code
+- `bucket_id`: Bucket name
+- `bucket_arn`: Bucket ARN
+- `versioning_enabled`: Versioning status
